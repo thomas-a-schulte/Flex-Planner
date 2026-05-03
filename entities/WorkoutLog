@@ -1,0 +1,74 @@
+{
+  "name": "WorkoutLog",
+  "type": "object",
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "description": "Reference to WorkoutPlan"
+    },
+    "plan_title": {
+      "type": "string"
+    },
+    "session_name": {
+      "type": "string"
+    },
+    "day": {
+      "type": "string"
+    },
+    "date_completed": {
+      "type": "string",
+      "format": "date"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "logged_exercises": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "exercise_name": {
+            "type": "string"
+          },
+          "movement_type": {
+            "type": "string",
+            "enum": [
+              "reps",
+              "timed"
+            ]
+          },
+          "sets_completed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "set_number": {
+                  "type": "number"
+                },
+                "reps_completed": {
+                  "type": "number"
+                },
+                "weight_used_kg": {
+                  "type": "number"
+                },
+                "duration_seconds": {
+                  "type": "number"
+                },
+                "completed": {
+                  "type": "boolean",
+                  "default": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "date_completed"
+  ]
+}

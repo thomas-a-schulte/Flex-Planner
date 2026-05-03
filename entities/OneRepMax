@@ -1,0 +1,36 @@
+{
+  "name": "OneRepMax",
+  "type": "object",
+  "properties": {
+    "exercise_id": {
+      "type": "string",
+      "description": "Reference to Exercise entity"
+    },
+    "exercise_name": {
+      "type": "string"
+    },
+    "weight_kg": {
+      "type": "number",
+      "description": "1RM in kg"
+    },
+    "weight_lbs": {
+      "type": "number",
+      "description": "1RM in lbs"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "kg",
+        "lbs"
+      ],
+      "default": "kg"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "exercise_name",
+    "weight_kg"
+  ]
+}

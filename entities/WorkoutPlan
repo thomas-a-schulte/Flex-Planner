@@ -1,0 +1,144 @@
+{
+  "name": "WorkoutPlan",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Plan title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Plan description"
+    },
+    "goal": {
+      "type": "string",
+      "enum": [
+        "strength",
+        "hypertrophy",
+        "weight_loss",
+        "endurance",
+        "flexibility",
+        "general_fitness"
+      ],
+      "description": "Primary fitness goal"
+    },
+    "duration_weeks": {
+      "type": "number",
+      "description": "Duration in weeks"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Email of client this plan is assigned to (empty = personal plan)"
+    },
+    "created_by_trainer": {
+      "type": "boolean",
+      "default": false,
+      "description": "Was this plan created by a trainer for a client?"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "weekly_schedule": {
+      "type": "array",
+      "description": "Weekly day-by-day schedule",
+      "items": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "enum": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ]
+          },
+          "session_name": {
+            "type": "string"
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exercise_id": {
+                  "type": "string"
+                },
+                "exercise_name": {
+                  "type": "string"
+                },
+                "movement_type": {
+                  "type": "string",
+                  "enum": [
+                    "reps",
+                    "timed"
+                  ]
+                },
+                "sets": {
+                  "type": "number"
+                },
+                "reps": {
+                  "type": "number"
+                },
+                "weight_type": {
+                  "type": "string",
+                  "enum": [
+                    "percentage_1rm",
+                    "fixed_weight",
+                    "bodyweight",
+                    "na"
+                  ]
+                },
+                "weight_percentage": {
+                  "type": "number",
+                  "description": "% of 1RM (0-100)"
+                },
+                "fixed_weight_kg": {
+                  "type": "number"
+                },
+                "duration_seconds": {
+                  "type": "number",
+                  "description": "Duration for timed movements"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "per_set_config": {
+                  "type": "array",
+                  "description": "Optional per-set overrides for reps/weight",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "set_number": {
+                        "type": "number"
+                      },
+                      "reps": {
+                        "type": "number"
+                      },
+                      "weight_percentage": {
+                        "type": "number"
+                      },
+                      "fixed_weight_kg": {
+                        "type": "number"
+                      },
+                      "duration_seconds": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title"
+  ]
+}
